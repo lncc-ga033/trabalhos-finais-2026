@@ -1,7 +1,7 @@
 # Modelagem do campo de pressão acústica associado a eventos microssísmicos pela equação de Helmholtz
 
 **Aluna** Rayanne Soares Jesus da Silva  
-**Disciplina:** GA-033 — Trabalho Final  
+**Disciplina:** GA-033- Trabalho Final  
 
 ## 1. Descrição do problema
 
