@@ -23,10 +23,10 @@ Para baixar o software, acessei o site: <https://github.com/FreeFem/FreeFem-sour
 ## 4. Reprodução dos resultados
 
 1. Baixar ou clonar o repositório e acesse a pasta `rayanne-s`.
-2. Abrir o arquivo `helmholtz_Rayanne.edp`.
+2. Abrir o arquivo `helmholtz_Rayanne.edp`. Repare que o codigo-fonte esta disponibilizado em extensao `.edp`, pois corresponde ao formato padrao do FreeFEM.
 3. Quando aparecer a mensagem `Digite a frequencia em Hz:`, informar a frequencia utilizada `10` e pressionar Enter.
-4. Irão aparecer os resultados numéricos no terminal e a janela da malha triangular. Pressionar Enter na janela gráfica para avançar para o campo de pressão acústica, que foi exposto nos resultados do trabalho.
-5. Finalizar a execução e repetir o procedimento para as frequências de 25, 50 e 75 Hz.
+4. Irao aparecer os resultados numericos no terminal e a janela da malha triangular. Pressionar Enter na janela gráfica para avançar para o campo de pressão acústica, que foi exposto nos resultados do trabalho.
+5. Finalizar a execucao e repetir o procedimento para as frequencias de 25, 50 e 75 Hz.
 
 
 ## 5. Parâmetros utilizados
