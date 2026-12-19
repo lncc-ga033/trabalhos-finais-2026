@@ -1,0 +1,10 @@
+build/
+ns
+extern/
+*.mesh
+*.gf
+ParaView/
+results/*
+!results/ghia_u.csv
+!results/ghia_v.csv
+!results/LDC_Paraview.pvsm
