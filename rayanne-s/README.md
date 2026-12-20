@@ -5,11 +5,11 @@
 
 ## 1. Descrição do problema
 
-O código resolve numericamente a equação de Helmholtz bidimensional pelo Método dos Elementos Finitos (MEF), utilizando o FreeFEM. Nesta ocasião, considera-se um fluido homogêneo em um domínio retangular, com fonte acústica gaussiana centralizada, condições de Dirichlet homogêneas nas fronteiras laterais e condições de Neumann homogêneas nas fronteiras superior e inferior. Além disso, são utilizados elementos finitos lagrangianos de primeira ordem (P1) e o solver direto UMFPACK.
+O código resolve numericamente a equação de Helmholtz bidimensional pelo Metodo de Elementos Finitos (MEF), utilizando o FreeFEM. Nesta ocasião, considera-se um fluido homogêneo em um domínio retangular, com fonte acústica gaussiana centralizada, condições de Dirichlet homogêneas nas fronteiras laterais e condições de Neumann homogêneas nas fronteiras superior e inferior. Além disso, são utilizados elementos finitos lagrangianos de primeira ordem (P1) e o solver direto UMFPACK.
 
 ## 2. Arquivo do código
 
-- `helmholtz_Rayanne.edp`: geração da malha, definição do espaço de aproximação, implementação da formulação fraca, resolução do sistema linear e visualização dos resultados.
+- `helmholtz_Rayanne.edp`: geração da malha, definicao do espaço de aproximação, implementação da formulação fraca, resolução do sistema linear e visualização dos resultados.
 
 ## 3. Requisitos e instalação
 
