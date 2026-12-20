@@ -1,0 +1,81 @@
+// GA-033 - Trabalho Final
+// Rayanne Soares Jesus da Silva
+
+//Parametros geometricos utilizados no trabalho
+real Lx = 100.0;
+real Ly = 50.0;
+
+//Parametros fisicos utilizados no trabalho
+real c = 1500.0;
+real freq;
+cout << "Digite a frequencia em Hz: ";
+cin >> freq;
+assert(freq > 0);
+real omega = 2.0*pi*freq;
+real k = omega/c;
+real lambda = c/freq;
+
+//Fonte gaussiana utilizada no trabalho
+real A = 1.0;
+real x0 = Lx/2.0;
+real y0 = Ly/2.0;
+real sigma = 3.0;
+
+//Discretizacao do dominio utilizada no trabalho
+int nx = 100;
+int ny = 50;
+mesh Th = square(nx,ny,[Lx*x,Ly*y]);
+
+//Espaco de aproximacao P1 utilizado
+fespace Vh(Th,P1);
+Vh p,v;
+
+//Definicao da fonte
+func f = A*exp(-((x-x0)^2+(y-y0)^2)/(2.0*sigma^2));
+
+//Formulacao fraca: Dirichlet homogenea nas fronteiras 2 e 4 e Neumann homogenea: fronteiras 1 e 3
+problem Helmholtz(p,v,solver=UMFPACK)
+    = int2d(Th)(
+          dx(p)*dx(v)
+        + dy(p)*dy(v)
+        - k^2*p*v
+      )
+    - int2d(Th)(f*v)
+    + on(2,4,p=0);
+
+//Resolucao
+Helmholtz;
+
+//Informacoes numericas
+cout << "------------------------------" << endl;
+cout << "Frequencia = " << freq << " Hz" << endl;
+cout << "Numero de onda = " << k << endl;
+cout << "Comprimento de onda = " << lambda << " m" << endl;
+cout << "Numero de elementos = " << Th.nt << endl;
+cout << "Numero de vertices = " << Th.nv << endl;
+cout << "Graus de liberdade = " << Vh.ndof << endl;
+cout << "Graus de liberdade livres = " << Vh.ndof-2*(ny+1) << endl;
+cout << "Pressao minima = " << p[].min << endl;
+cout << "Pressao maxima = " << p[].max << endl;
+cout << "------------------------------" << endl;
+
+//Visualizacao da malha
+plot(Th,wait=true,cmm="Malha triangular");
+
+// 11. Escala de cores: azul, cinza e vermelho
+real[int] cores = [
+    4./6., 1.0, 0.8,
+    4./6., 0.0, 0.8,
+    1.0,   0.0, 0.8,
+    1.0,   1.0, 0.8
+];
+
+//Escala simetrica em torno de zero
+real pmax = max(abs(p[].min),abs(p[].max));
+real[int] niveis(21);
+for (int i = 0; i < 21; i++)
+    niveis[i] = -pmax + 2.0*pmax*i/20.0;
+
+//Visualizacao do campo de pressao
+plot(p,fill=true,value=true,wait=true,
+     hsv=cores,viso=niveis,cmm="Campo de pressao acustica");
