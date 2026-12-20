@@ -1,0 +1,52 @@
+[workspace]
+name = "onda-de-cheia"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.12.*"
+petsc = { version = "==3.26.0", build = "real_*" }
+petsc4py = "==3.26.0"
+mpich = "*"
+mpi4py = "*"
+h5py = { version = ">3.12.1", build = "mpi_mpich_*" }
+numpy = ">=2,<3"
+c-compiler = "*"
+cxx-compiler = "*"
+fortran-compiler = "*"
+cmake = "*"
+make = "*"
+pkg-config = "*"
+cython = ">=3"
+setuptools = ">=77.0.3"
+pybind11 = "*"
+pkgconfig = "*"
+rtree = ">=1.2"
+matplotlib-base = ">=3.11.2,<4"
+
+[pypi-options]
+no-build-isolation = ["firedrake"]
+
+[pypi-dependencies]
+firedrake = "==2026.10.0"
+libsupermesh = ">=2026.3"
+firedrake-rtree = ">=2026.3"
+petsctools = ">=2026.1"
+
+[activation.env]
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MPLCONFIGDIR = "$PIXI_PROJECT_ROOT/.pixi/matplotlib"
+PETSC_DIR = "$CONDA_PREFIX"
+# O PyOP2 precisa gerar bibliotecas compartilhadas com o GCC do conda-forge.
+PYOP2_CFLAGS = "-O2 -fPIC"
+PYOP2_CXXFLAGS = "-O2 -fPIC"
+PYOP2_LDFLAGS = "-shared"
+PYOP2_CACHE_DIR = "$PIXI_PROJECT_ROOT/.pixi/pyop2"
+FIREDRAKE_TSFC_KERNEL_CACHE_DIR = "$PIXI_PROJECT_ROOT/.pixi/tsfc"
+
+[tasks]
+verificar = { cmd = "python verificar.py", env = { UCX_TLS = "self" } }
+simular = { cmd = "python simular.py", env = { UCX_TLS = "self" } }
+estudo = { cmd = "python simular.py --estudo", env = { UCX_TLS = "self" } }
