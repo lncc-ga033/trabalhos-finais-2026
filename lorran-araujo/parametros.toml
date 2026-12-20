@@ -1,0 +1,26 @@
+# Cenário sintético. As distâncias e os coeficientes não são dados medidos.
+[modelo]
+comprimento_km = 450.0
+secao_km = 350.0
+celeridade_m_s = 1.5
+difusao_m2_s = 1500.0
+amplitude_m = 1.0
+duracao_pulso_h = 24.0
+limiar_m = 0.05
+tempo_final_h = 120.0
+
+[discretizacao]
+elementos = 450
+passo_s = 300
+
+[experimentos]
+perfis_h = [12, 24, 48, 72, 96]
+elementos = [90, 225, 450, 900, 1800]
+passos_s = [1200, 600, 300, 150, 75, 37.5, 18.75, 9.375]
+extensao_km = 100.0
+
+[adveccao]
+difusao_m2_s = 375.0
+elementos = [30, 90, 900]
+perfil_h = 48.0
+zoom_km = [0, 120]
