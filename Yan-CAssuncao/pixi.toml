@@ -1,0 +1,80 @@
+[workspace]
+authors = ["Yan Costa de Assunção"]
+channels = ["conda-forge"]
+name = "Yan-CAssuncao"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[dependencies]
+python = "==3.13.16"
+fenics-dolfinx = "0.11.*"
+fenics-basix = "0.11.*"
+fenics-ufl = "2026.1.*"
+petsc = { version = "3.25.*", build = "complex_*" }
+petsc4py = "3.25.*"
+slepc = { version = "3.25.*", build = "complex_*" }
+mumps-mpi = "5.*"
+mpi4py = "4.*"
+numpy = "2.*"
+matplotlib-base = "3.*"
+ipykernel = "7.*"
+ipython = "9.*"
+nbformat = "5.*"
+
+[activation.env]
+PYTHONNOUSERSITE = "1"
+
+[tasks.verificar]
+description = "Verifica MPI, MUMPS e a integração de uma constante complexa no DOLFINx."
+cmd = ["python", "-c", '''
+import basix.ufl
+import dolfinx
+import numpy as np
+import ufl
+from dolfinx import fem, mesh, plot
+from dolfinx.fem.petsc import LinearProblem
+from matplotlib.tri import Triangulation
+from mpi4py import MPI
+from petsc4py import PETSc
+
+if MPI.COMM_WORLD.size != 1:
+    raise SystemExit("Execute o notebook em um único processo MPI.")
+if not PETSc.Sys.hasExternalPackage("mumps"):
+    raise SystemExit("O PETSc precisa de suporte a MUMPS.")
+for tipo in (PETSc.ScalarType, dolfinx.default_scalar_type):
+    if not np.issubdtype(tipo, np.complexfloating):
+        raise SystemExit("O PETSc e o DOLFINx devem usar escalares complexos.")
+
+dominio = mesh.create_unit_square(MPI.COMM_SELF, 2, 2)
+constante = fem.Constant(dominio, PETSc.ScalarType(1 + 2j))
+integral = fem.assemble_scalar(fem.form(constante * ufl.dx))
+if not np.isclose(integral, 1 + 2j):
+    raise SystemExit(f"Integral incorreta: {integral}")
+print("DOLFINx", dolfinx.__version__, "| PETSc", PETSc.Sys.getVersion(), "| MUMPS disponível")
+print("Escalar:", np.dtype(PETSc.ScalarType), "| Integral:", complex(integral))
+''']
+
+[tasks.kernel]
+description = "Registra o Python deste projeto na lista de kernels do VS Code."
+cmd = [
+    "python", "-m", "ipykernel", "install", "--user",
+    "--name", "ga033-fenicsx-complex",
+    "--display-name", "FEniCSx Complex (GA-033)",
+    "--env", "PYTHONNOUSERSITE", "1",
+    "--env", "OMP_NUM_THREADS", "1",
+    "--env", "BLIS_NUM_THREADS", "1",
+]
+
+[tasks.reproduzir]
+description = "Executa Resolvente.ipynb no terminal e gera os PDFs das superfícies e dos mapas."
+depends-on = ["verificar"]
+env = { MPLBACKEND = "Agg", OMP_NUM_THREADS = "1", BLIS_NUM_THREADS = "1" }
+cmd = ["python", "-c", '''
+from pathlib import Path
+from IPython.core.interactiveshell import InteractiveShell
+
+notebook = Path("Resolvente.ipynb")
+if not notebook.is_file():
+    raise SystemExit("Coloque Resolvente.ipynb ao lado de pixi.toml.")
+InteractiveShell.instance().safe_execfile_ipy(notebook, raise_exceptions=True)
+''']
